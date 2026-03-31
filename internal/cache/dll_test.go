@@ -79,7 +79,7 @@ func TestDLL_EdgeCases(t *testing.T) {
 		}
 	})
 
-	t.Run("Single element removal", func(t *testing.T) {
+	t.Run("Removal of the single node in list", func(t *testing.T) {
 		l.InsertAtHead(10)
 		removed := l.RemoveTail()
 
