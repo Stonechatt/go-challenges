@@ -1,6 +1,6 @@
 Use https://markdownlivepreview.com/ for good vizualization.
 
-## Notes:
+## Notes
 
 1. An unbuffered channel (without a capacity) requires both a sender and a receiver to be ready at the exact same time to complete the handoff.\
 https://www.reddit.com/r/golang/comments/1ep0b6o/select_in_go_concurrency/ \
@@ -19,7 +19,7 @@ Similar issue, different approach: passing a done channel to every worker; if co
 https://go.dev/blog/pipelines#explicit-cancellation 
 7. When using a collector to handle the result channel, always signal the collector is done, even if errors occur, otherwise main will be stuck waiting for the collector to finish.
 
-## Observations:
+## Observations
 1. Jobs with cancellation: 
 ```
 func workerWithCancellation(ctx context.Context, jobsChan <-chan string) {

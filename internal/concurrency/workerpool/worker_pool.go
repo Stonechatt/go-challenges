@@ -15,6 +15,7 @@ import (
 )
 
 const runSelector = 5
+const outputFileName = "hashed_byron.txt"
 
 func RunWorkerPool() {
 	switch runSelector {
@@ -43,7 +44,8 @@ func wpHashingByron(timeout int, workerCount int, rounds int, ctxCheckFreq int) 
 	defer cancel()
 
 	stanzas := strings.Split(string(poem), "\n\n")
-	fmt.Printf("\nNumber of stanzas: %d\n\n", len(stanzas))
+	fmt.Printf("\nNumber of poem stanzas to hash: %d", len(stanzas))
+	fmt.Printf("\nNumber of workers: %d\n\n", workerCount)
 
 	jobsChan := make(chan string, len(stanzas))
 	resultsChan := make(chan string, 100)
@@ -73,7 +75,7 @@ func wpHashingByron(timeout int, workerCount int, rounds int, ctxCheckFreq int) 
 			doneSaving <- true
 		}()
 
-		file, err := os.Create("hashed_byron.txt")
+		file, err := os.Create("internal/concurrency/workerpool/" + outputFileName)
 		if err != nil {
 			fmt.Println("Error creating output file:", err)
 			// drain the channel so workers don't get blocked - Note 6
@@ -107,11 +109,11 @@ func wpHashingByron(timeout int, workerCount int, rounds int, ctxCheckFreq int) 
 	close(resultsChan)
 	<-doneSaving
 
-	fmt.Println("\nFinished and wrote results.")
+	fmt.Printf("\nFinished and wrote results to %s\n", outputFileName)
 
 	// check the number of hashes
 	hashNumber := 0
-	file, err := os.Open("hashed_byron.txt")
+	file, err := os.Open("internal/concurrency/workerpool/" + "hashed_byron.txt")
 	if err != nil {
 		fmt.Println("Error opening output file:", err)
 		return
