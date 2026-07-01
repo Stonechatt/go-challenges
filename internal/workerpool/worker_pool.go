@@ -15,7 +15,7 @@ import (
 )
 
 const runSelector = 5
-const outputFileName = "hashed_byron.txt"
+const outputFileName = "output_hashed_byron.txt"
 
 func RunWorkerPool() {
 	switch runSelector {
@@ -75,7 +75,7 @@ func wpHashingByron(timeout int, workerCount int, rounds int, ctxCheckFreq int) 
 			doneSaving <- true
 		}()
 
-		file, err := os.Create("internal/concurrency/workerpool/" + outputFileName)
+		file, err := os.Create("internal/workerpool/" + outputFileName)
 		if err != nil {
 			fmt.Println("Error creating output file:", err)
 			// drain the channel so workers don't get blocked - Note 6
@@ -113,7 +113,7 @@ func wpHashingByron(timeout int, workerCount int, rounds int, ctxCheckFreq int) 
 
 	// check the number of hashes
 	hashNumber := 0
-	file, err := os.Open("internal/concurrency/workerpool/" + "hashed_byron.txt")
+	file, err := os.Open("internal/workerpool/" + outputFileName)
 	if err != nil {
 		fmt.Println("Error opening output file:", err)
 		return

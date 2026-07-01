@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"go-challenges/internal/concurrency/workerpool"
+	"go-challenges/internal/workerpool"
 )
 
 func main() {
